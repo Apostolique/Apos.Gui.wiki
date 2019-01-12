@@ -10,6 +10,7 @@ A component holds it's:
 * width, height
 * preferred width and height. Those might or might not be honored by your layout manager.
 * parent (e.g: the panel that contains this component)
+  * The parent is in charge of establishing the hierarchy with it's children.
 * clipping rectangle (This is used to define which part of the component is visible on screen.)
 
 1. It has ways to travel to it's neighbors.

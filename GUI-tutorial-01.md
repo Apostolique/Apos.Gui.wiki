@@ -1,3 +1,7 @@
+```diff
+-Wiki outdated during API rework.
+```
+
 # Unmanaged Component Handling
 
 The GUI is simple to use. It's very raw.

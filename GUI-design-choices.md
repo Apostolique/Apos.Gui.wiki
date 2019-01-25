@@ -1,3 +1,7 @@
+```diff
+-Wiki outdated during API rework.
+```
+
 # GUI design choices
 
 ## Component

@@ -1,3 +1,7 @@
+```diff
+-Wiki outdated during API rework.
+```
+
 # Simple Panel Example
 
 It's easy enough to have a single Component. It's also easy to have many.

@@ -1,7 +1,3 @@
-```diff
--Wiki outdated during API rework.
-```
-
 # Simple Panel Example
 
 It's easy enough to have a single Component. It's also easy to have many.
@@ -36,6 +32,6 @@ The UpdateSetup() calls the Layout to position the labels.
 
 And in the draw loop:
 
-    spritebatch.Begin();
-    container.Draw(s);
-    spritebatch.End();
+    GuiHelper.DrawGui(spritebatch, container);
+
+Note: Do not call Begin on the spritebatch that you pass.

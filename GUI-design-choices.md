@@ -1,7 +1,3 @@
-```diff
--Wiki outdated during API rework.
-```
-
 # GUI design choices
 
 ## Component
@@ -15,12 +11,17 @@ A component holds it's:
 * preferred width and height. Those might or might not be honored by your layout manager.
 * parent (e.g: the panel that contains this component)
   * The parent is in charge of establishing the hierarchy with it's children.
+* bounding rectangle (position.X, position.Y, width, height)
 * clipping rectangle (This is used to define which part of the component is visible on screen.)
+* hovered state (How this is defined is up to you, but usually if the mouse is over a component's visible area, it is hovered.)
+* focus state (Normally, there is only a single component that can be in focus at a time in a component hierarchy.)
 
 1. It has ways to travel to it's neighbors.
 2. It has ways to sink down the chain. e.g: In a hierarchy where a component (1) contains another component (2), we can travel from (1) to (2).
 
 Those last two points are primarily used to facilitate GamePad handling.
+
+1. A component also has a way to grab the focus in a component hierarchy. (GrabFocus)
 
 Lastly, a component is aware of whether or not it can be focusable, along with whether or not it is currently focused. Normally, a component that doesn't offer any interaction should not be focusable. (e.g: a label)
 
@@ -31,6 +32,10 @@ A component holds it's logic code. There are 3 update phases:
 3. Update(): The final step in the updating process. This is where everything that doesn't rely on inputs gets updated.
 
 A component is also in charge of drawing itself. The component is given a spritebatch. The component must never draw outside it's clipping rectangle.
+
+Components are scriptable. It is possible to add conditions associated with actions. When a condition evaluates to true, the action is executed. You can add any amount of [conditions / actions] to components.
+
+To explain this last point better. It is possible to create a button component. Add a first condition that triggers on a left mouse click. Then add a second condition that triggers on a right mouse click. Then add a third condition that triggers on a middle mouse click. You now have a single button that can be interacted with in 3 separate ways, and all of them can have a separate action. This makes it possible to create complex UIs with very simple components.
 
 ## Panel
 

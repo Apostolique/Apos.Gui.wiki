@@ -14,16 +14,14 @@ A component holds it's:
 * bounding rectangle (position.X, position.Y, width, height)
 * clipping rectangle (This is used to define which part of the component is visible on screen.)
 * hovered state (How this is defined is up to you, but usually if the mouse is over a component's visible area, it is hovered.)
-* focus state (Normally, there is only a single component that can be in focus at a time in a component hierarchy.)
+* is focusable (A component is aware of whether or not it can be focusable, along with whether or not it is currently focused. Normally, a component that doesn't offer any interaction should not be focusable. (e.g: a label))
+  * focus state (Normally, there is only a single component that can be in focus at a time in a component hierarchy.)
 
 1. It has ways to travel to it's neighbors.
 2. It has ways to sink down the chain. e.g: In a hierarchy where a component (1) contains another component (2), we can travel from (1) to (2).
+3. A component also has a way to grab the focus in a component hierarchy. (GrabFocus)
 
-Those last two points are primarily used to facilitate GamePad handling.
-
-1. A component also has a way to grab the focus in a component hierarchy. (GrabFocus)
-
-Lastly, a component is aware of whether or not it can be focusable, along with whether or not it is currently focused. Normally, a component that doesn't offer any interaction should not be focusable. (e.g: a label)
+Those first two points are primarily used to facilitate GamePad handling.
 
 A component holds it's logic code. There are 3 update phases:
 

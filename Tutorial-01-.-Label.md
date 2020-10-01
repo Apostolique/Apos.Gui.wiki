@@ -20,6 +20,4 @@ For a Label, those functions won't do anything, but it's good to know that they 
 
 And in the draw loop:
 
-    GuiHelper.DrawGui(spritebatch, hello);
-
-Note: Do not call Begin on the spritebatch that you pass.
+    GuiHelper.DrawGui(hello);

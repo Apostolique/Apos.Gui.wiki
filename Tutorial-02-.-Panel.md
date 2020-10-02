@@ -32,6 +32,4 @@ The UpdateSetup() calls the Layout to position the labels.
 
 And in the draw loop:
 
-    GuiHelper.DrawGui(spritebatch, container);
-
-Note: Do not call Begin on the spritebatch that you pass.
+    GuiHelper.DrawGui(container);
